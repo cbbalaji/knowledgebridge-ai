@@ -25,7 +25,7 @@ def test_exact_sr_lookup(kb):
 def test_error_code_lookup_pulls_contact(kb):
     k = kb.retriever.retrieve("What does error E1001 mean?")
     assert k["error_codes"]["code"].tolist() == ["E1001"]
-    assert "Maya Chen" in k["agency_contacts"]["contact"].tolist()
+    assert "Maya Chen" in k["organization_contacts"]["contact"].tolist()
 
 
 def test_semantic_lookup(kb):

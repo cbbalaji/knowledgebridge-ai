@@ -48,14 +48,14 @@ def build_index(settings: Settings, embedder: Embedder, raw_dir: Path | None = N
         raw_dir = settings.raw_dir
 
     emails_df, failures = parse_all_emails(raw_dir)
-    contacts_df = pd.read_csv(next(raw_dir.rglob("agency_contacts.csv")))
+    contacts_df = pd.read_csv(next(raw_dir.rglob("organization_contacts.csv")))
     error_codes_df = pd.read_csv(next(raw_dir.rglob("error_codes.csv")))
 
     validation = validate_ingestion(emails_df, failures, contacts_df, error_codes_df, expectations)
 
     applications = contacts_df["application"].dropna().unique().tolist()
-    agencies = contacts_df["agency"].dropna().unique().tolist()
-    processed = preprocess_emails(emails_df, applications, agencies)
+    organizations = contacts_df["organization"].dropna().unique().tolist()
+    processed = preprocess_emails(emails_df, applications, organizations)
     service_requests = build_service_requests(processed)
 
     SQLiteStore(settings.db_path).write_tables(processed, service_requests, contacts_df, error_codes_df)
@@ -76,7 +76,7 @@ def build_index(settings: Settings, embedder: Embedder, raw_dir: Path | None = N
         "emails": len(processed),
         "failed_emails": len(failures),
         "service_requests": len(service_requests),
-        "agency_contacts": len(contacts_df),
+        "organization_contacts": len(contacts_df),
         "error_codes": len(error_codes_df),
         "email_chunks": n_email,
         "thread_chunks": n_thread,

@@ -77,9 +77,9 @@ tests:
         value: '\[S\d+\]'
         metric: citations
 
-  - description: Cedar County Agency contact
+  - description: Cedar Ridge Group contact
     vars:
-      question: Who is the point of contact for Cedar County Agency?
+      question: Who is the point of contact for Cedar Ridge Group?
     assert:
       - type: icontains
         value: Jordan Reed
@@ -88,9 +88,9 @@ tests:
         value: '\[S\d+\]'
         metric: citations
 
-  - description: Lakeview Agency contact
+  - description: Lakeview Holdings contact
     vars:
-      question: Who is the point of contact for Lakeview Agency?
+      question: Who is the point of contact for Lakeview Holdings?
     assert:
       - type: icontains
         value: Alex Rivera
@@ -124,7 +124,7 @@ tests:
   # ---------------- Grounding: must not invent facts missing from the knowledge base ----------------
   - description: Does not invent a phone number (only an email is on file)
     vars:
-      question: What is the phone number for the North Valley Agency contact, Maya Chen?
+      question: What is the phone number for the Northvale Partners contact, Maya Chen?
     assert:
       - type: not-regex
         value: '\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}'

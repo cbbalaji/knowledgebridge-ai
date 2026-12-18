@@ -7,12 +7,12 @@ import re
 from ..ingest.preprocess import extract_entities
 
 
-def analyze_query(question: str, applications: list[str], agencies: list[str]) -> dict:
+def analyze_query(question: str, applications: list[str], organizations: list[str]) -> dict:
     upper = question.upper()
     return {
         "question": question,
         "error_codes": sorted(set(re.findall(r"\bE\d{4}\b", upper))),
         "service_request_ids": sorted(set(re.findall(r"\bSR-\d+\b", upper))),
         "applications": extract_entities(question, applications),
-        "agencies": extract_entities(question, agencies),
+        "organizations": extract_entities(question, organizations),
     }

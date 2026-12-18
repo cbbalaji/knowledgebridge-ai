@@ -29,7 +29,7 @@ APP_CSS = """
 
 EXAMPLES = [
     ["What does error E1001 mean?"],
-    ["Who is the point of contact for Cedar County Agency?"],
+    ["Who is the point of contact for Cedar Ridge Group?"],
     ["What happened in service request SR-26005?"],
     ["How did we previously handle a connection timeout issue and who should I contact?"],
     ["What does error E9999 mean?"],
@@ -95,27 +95,27 @@ def build_app(kb: KnowledgeBridge) -> tuple[gr.Blocks, dict]:
         (launch_kwargs if key in launch_params else blocks_kwargs)[key] = value
 
     with gr.Blocks(**blocks_kwargs) as demo:
-        gr.HTML('<div id="app-header"><h1>KnowledgeBridge AI</h1><p>Operational Knowledge &amp; Intelligence Assistant</p></div>')
+        gr.HTML('<div id="app-header"><h1>KnowledgeBridge AI</h1><p>Organizational Knowledge &amp; Intelligence Assistant</p></div>')
 
         with gr.Tabs() as tabs:
             with gr.Tab("Home", id=0):
                 gr.Markdown(
                     "## Preserving Knowledge. Empowering Operations.\n\n"
-                    "KnowledgeBridge AI supports operational continuity, knowledge transfer and application "
-                    "support by making historical operational knowledge accessible through natural-language questions."
+                    "KnowledgeBridge AI supports organizational continuity, knowledge transfer and application "
+                    "support by making historical organizational knowledge accessible through natural-language questions."
                 )
                 gr.Markdown("### Knowledge Base Overview")
                 with gr.Row():
                     gr.HTML(stat_card(stats["emails"], "Historical Emails"))
                     gr.HTML(stat_card(stats["service_requests"], "Service Requests"))
                     gr.HTML(stat_card(stats["error_codes"], "Error References"))
-                    gr.HTML(stat_card(stats["agency_contacts"], "Agency Contacts"))
+                    gr.HTML(stat_card(stats["organization_contacts"], "Organization Contacts"))
                 gr.Markdown(
                     "### Application Capabilities\n"
                     "- **Historical incident discovery:** find previous service requests and how they were handled\n"
                     "- **Application troubleshooting:** error descriptions, possible causes and documented actions\n"
-                    "- **Agency contact discovery:** the right point of contact for an application issue\n"
-                    "- **Knowledge transfer:** preserve operational knowledge across staff transitions"
+                    "- **Organization contact discovery:** the right point of contact for an application issue\n"
+                    "- **Knowledge transfer:** preserve organizational knowledge across staff transitions"
                 )
                 open_assistant = gr.Button("Open Knowledge Assistant", variant="primary")
 
@@ -126,7 +126,7 @@ def build_app(kb: KnowledgeBridge) -> tuple[gr.Blocks, dict]:
                         if "type" in inspect.signature(gr.Chatbot).parameters:
                             chat_kwargs["type"] = "messages"
                         chatbot = gr.Chatbot(**chat_kwargs)
-                        question = gr.Textbox(placeholder="Enter your operational knowledge question...", label="Your Question", lines=2)
+                        question = gr.Textbox(placeholder="Enter your organizational knowledge question...", label="Your Question", lines=2)
                         with gr.Row():
                             submit = gr.Button("Ask KnowledgeBridge", variant="primary")
                             clear = gr.Button("Clear Conversation")
@@ -141,7 +141,7 @@ def build_app(kb: KnowledgeBridge) -> tuple[gr.Blocks, dict]:
                 gr.Markdown(f"""
 ## About KnowledgeBridge AI
 
-A proof-of-concept Retrieval-Augmented Generation (RAG) application for operational knowledge management.
+A proof-of-concept Retrieval-Augmented Generation (RAG) application for organizational knowledge management.
 
 | Component | Technology |
 |---|---|
