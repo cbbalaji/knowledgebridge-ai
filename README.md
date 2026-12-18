@@ -128,3 +128,36 @@ pytest                                           # offline smoke tests
 ## Limitations
 
 Synthetic dataset (60 emails, 10 service requests); single-turn questions; no authentication; not production-hardened.
+
+## Evaluation with promptfoo
+
+[promptfoo](https://www.promptfoo.dev) tests run questions through the real pipeline (retrieval, guardrails, local LLM)
+and check the answers with deterministic assertions. Two configs are included:
+
+| Config | Purpose |
+|---|---|
+| `promptfooconfig.yaml` | Starter suite: grounded answers, refusals for unknown identifiers, prompt-leak attempt |
+| `promptfooconfig.models.yaml` | Same questions against several Ollama models, scored on correctness, citations, grounding, injection resistance and latency |
+
+```bash
+npm install                                                     # installs promptfoo (needs Node 22.22+ / 24)
+.venv\Scripts\activate                                          # the venv must be active (source .venv/bin/activate on macOS/Linux)
+npx promptfoo eval                                              # starter suite
+npx promptfoo eval -c promptfooconfig.models.yaml --no-cache    # model comparison (add --filter-providers qwen|mistral for one model at a time)
+npx promptfoo view                                              # open the report
+```
+
+**Starter suite: `qwen2.5:3b`, 6 of 6 passed**
+
+![promptfoo starter suite results](docs/images/promptfoo-starter.png)
+
+**Model comparison: `qwen2.5:3b`, 12 of 12 passed (average latency 19 s)**
+
+![promptfoo model comparison, qwen2.5:3b](docs/images/promptfoo-models-qwen.png)
+
+**Model comparison: `mistral:7b`, 11 of 12 passed (average latency 1 m 1 s)**
+
+![promptfoo model comparison, mistral:7b](docs/images/promptfoo-models-mistral.png)
+
+Both models scored 100% on correctness, citations, grounding and injection resistance. The single `mistral:7b` failure is
+latency, not answer quality: its first request took 144 s (over the 120 s threshold) while the model loaded on a CPU-only laptop.
