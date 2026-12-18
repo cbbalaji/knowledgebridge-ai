@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Gradio app",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.ui",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true
+    },
+    {
+      "name": "Build index",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "knowledgebridge.cli",
+      "args": ["build-index"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Ask (retrieval only, no LLM)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "knowledgebridge.cli",
+      "args": ["ask", "--retrieval-only", "How did we previously handle a connection timeout issue?"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

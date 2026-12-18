@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledgebridge-ai"
+version = "0.2.0"
+description = "Operational knowledge assistant using hybrid RAG (SQLite + ChromaDB + local LLM)"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "pandas>=2.0",
+    "numpy",
+    "chromadb>=0.5",
+    "sentence-transformers>=3.0",
+    "gradio>=4.40",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.37,<5", "accelerate", "torch"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+kb = "knowledgebridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+knowledgebridge = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
