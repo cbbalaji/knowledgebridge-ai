@@ -1,0 +1,12 @@
+{
+  "name": "knowledgebridge-ai",
+  "private": true,
+  "description": "Node tooling for KnowledgeBridge AI (promptfoo evaluation only; the app itself is Python)",
+  "scripts": {
+    "eval": "promptfoo eval",
+    "eval:view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "0.126.0"
+  }
+}
