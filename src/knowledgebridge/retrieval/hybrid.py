@@ -4,7 +4,7 @@ Priority order for historical incidents:
   1. Explicit SR id in the question  -> exact SQL lookup
   2. Explicit error code             -> SRs whose thread mentions that code
   3. Otherwise                       -> semantic search over SR threads
-Then error references, agency contacts and supporting emails are attached.
+Then error references, organization contacts and supporting emails are attached.
 """
 
 from __future__ import annotations
@@ -26,10 +26,10 @@ class HybridRetriever:
         self.settings = settings
         # Loaded from the DB at runtime (the notebook built these from a DataFrame global).
         self.applications = sql.known_applications()
-        self.agencies = sql.known_agencies()
+        self.organizations = sql.known_organizations()
 
     def analyze(self, question: str) -> dict:
-        return analyze_query(question, self.applications, self.agencies)
+        return analyze_query(question, self.applications, self.organizations)
 
     # ---- historical incidents ----
     def historical(self, question: str, analysis: dict) -> pd.DataFrame:
@@ -51,7 +51,7 @@ class HybridRetriever:
         if records.empty:
             return records
 
-        for column in ("applications", "agencies"):
+        for column in ("applications", "organizations"):
             if analysis[column]:
                 wanted = set(analysis[column])
                 records = records[records[column].apply(lambda v: bool(set(json.loads(v)) & wanted))]
@@ -72,7 +72,7 @@ class HybridRetriever:
         apps = set(analysis["applications"])
         if not error_records.empty:
             apps.update(error_records["application"].tolist())
-        contacts = self.sql.contacts(application_names=sorted(apps), agency_names=analysis["agencies"])
+        contacts = self.sql.contacts(application_names=sorted(apps), organization_names=analysis["organizations"])
 
         emails = self.vectors.search(question, self.vectors.emails, top_k=self.settings.top_k_emails)
         if not emails.empty:
@@ -89,7 +89,7 @@ class HybridRetriever:
         return {
             "query_analysis": analysis,
             "error_codes": error_records,
-            "agency_contacts": contacts,
+            "organization_contacts": contacts,
             "service_requests": historical,
             "emails": emails,
         }

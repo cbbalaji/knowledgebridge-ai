@@ -18,7 +18,7 @@ def build_email_documents(emails: pd.DataFrame, embedder: Embedder, chunk_size: 
             f"Category: {row['category']}\n"
             f"Service Request: {sr_id}\n"
             f"Applications: {', '.join(row['applications'])}\n"
-            f"Agencies: {', '.join(row['agencies'])}\n"
+            f"Organizations: {', '.join(row['organizations'])}\n"
             f"Error Codes: {', '.join(row['error_codes'])}\n"
             f"From: {row['sender']}\n"
             f"Date: {row['email_datetime']}\n\n"
@@ -35,7 +35,7 @@ def build_email_documents(emails: pd.DataFrame, embedder: Embedder, chunk_size: 
                     "category": row["category"],
                     "service_request_id": sr_id,
                     "applications": ", ".join(row["applications"]),
-                    "agencies": ", ".join(row["agencies"]),
+                    "organizations": ", ".join(row["organizations"]),
                     "error_codes": ", ".join(row["error_codes"]),
                     "source_file": row["source_file"],
                     "email_datetime": str(row["email_datetime"]),
@@ -51,7 +51,7 @@ def build_thread_documents(service_requests: pd.DataFrame, embedder: Embedder, c
         text = (
             f"Service Request: {row['service_request_id']}\n"
             f"Applications: {', '.join(row['applications'])}\n"
-            f"Agencies: {', '.join(row['agencies'])}\n"
+            f"Organizations: {', '.join(row['organizations'])}\n"
             f"Error Codes: {', '.join(row['error_codes'])}\n\n"
             f"{row['thread_text']}"
         )
@@ -63,7 +63,7 @@ def build_thread_documents(service_requests: pd.DataFrame, embedder: Embedder, c
                     "source_type": "service_request",
                     "service_request_id": row["service_request_id"],
                     "applications": ", ".join(row["applications"]),
-                    "agencies": ", ".join(row["agencies"]),
+                    "organizations": ", ".join(row["organizations"]),
                     "error_codes": ", ".join(row["error_codes"]),
                     "email_count": int(row["email_count"]),
                     "source_files": json.dumps(row["source_files"]),

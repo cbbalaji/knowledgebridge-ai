@@ -25,7 +25,7 @@ def extract_entities(text: str, entities: list[str]) -> list[str]:
     return [e for e in entities if re.search(r"\b" + re.escape(e) + r"\b", text, flags=re.IGNORECASE)]
 
 
-def preprocess_emails(emails_df: pd.DataFrame, applications: list[str], agencies: list[str]) -> pd.DataFrame:
+def preprocess_emails(emails_df: pd.DataFrame, applications: list[str], organizations: list[str]) -> pd.DataFrame:
     df = emails_df.copy()
     df["cleaned_body"] = df["body"].apply(clean_email_body)
     df["email_datetime"] = pd.to_datetime(df["date"], format="mixed", utc=True, errors="coerce")
@@ -35,7 +35,7 @@ def preprocess_emails(emails_df: pd.DataFrame, applications: list[str], agencies
     df["service_request_id"] = combined.str.extract(SR_PATTERN, flags=re.IGNORECASE, expand=False).str.upper()
     df["error_codes"] = combined.str.upper().str.findall(ERROR_CODE_PATTERN).apply(lambda c: sorted(set(c)))
     df["applications"] = combined.apply(lambda t: extract_entities(t, applications))
-    df["agencies"] = combined.apply(lambda t: extract_entities(t, agencies))
+    df["organizations"] = combined.apply(lambda t: extract_entities(t, organizations))
     return df
 
 
@@ -62,7 +62,7 @@ def build_service_requests(processed: pd.DataFrame) -> pd.DataFrame:
             "start_date": group["email_datetime"].min(),
             "end_date": group["email_datetime"].max(),
             "applications": sorted({a for items in group["applications"] for a in items}),
-            "agencies": sorted({a for items in group["agencies"] for a in items}),
+            "organizations": sorted({a for items in group["organizations"] for a in items}),
             "error_codes": sorted({c for items in group["error_codes"] for c in items}),
             "thread_text": "\n\n---\n\n".join(parts),
             "source_files": group["source_file"].tolist(),
@@ -71,6 +71,6 @@ def build_service_requests(processed: pd.DataFrame) -> pd.DataFrame:
 
     columns = [
         "service_request_id", "email_count", "start_date", "end_date", "applications",
-        "agencies", "error_codes", "thread_text", "source_files", "source_type",
+        "organizations", "error_codes", "thread_text", "source_files", "source_type",
     ]
     return pd.DataFrame(records, columns=columns)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 SOURCE_CONFIG = [
     ("error_codes", "Error reference"),
-    ("agency_contacts", "Agency contact"),
+    ("organization_contacts", "Organization contact"),
     ("service_requests", "Historical incident"),
     ("emails", "Email communication"),
 ]
@@ -20,8 +20,8 @@ def build_context(knowledge: dict) -> tuple[str, list[dict]]:
             source_id = f"S{len(sources) + 1}"
             if key == "error_codes":
                 source, content = f"error_codes.csv — {row['code']}", row.to_json()
-            elif key == "agency_contacts":
-                source, content = f"agency_contacts.csv — {row['agency']}", row.to_json()
+            elif key == "organization_contacts":
+                source, content = f"organization_contacts.csv — {row['organization']}", row.to_json()
             elif key == "service_requests":
                 source, content = f"{row['service_request_id']} — {row['source_files']}", row["thread_text"]
             else:

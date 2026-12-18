@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-TABLES = ("emails", "service_requests", "error_codes", "agency_contacts")
+TABLES = ("emails", "service_requests", "error_codes", "organization_contacts")
 
 
 def _prepare_for_sql(df: pd.DataFrame) -> pd.DataFrame:
@@ -37,7 +37,7 @@ class SQLiteStore:
         with sqlite3.connect(self.db_path) as conn:
             _prepare_for_sql(emails).to_sql("emails", conn, if_exists="replace", index=False)
             _prepare_for_sql(service_requests).to_sql("service_requests", conn, if_exists="replace", index=False)
-            contacts.to_sql("agency_contacts", conn, if_exists="replace", index=False)
+            contacts.to_sql("organization_contacts", conn, if_exists="replace", index=False)
             error_codes.to_sql("error_codes", conn, if_exists="replace", index=False)
 
     # ---------- read ----------
@@ -52,12 +52,12 @@ class SQLiteStore:
         return {t: int(self.execute(f"SELECT COUNT(*) AS n FROM {t}").iloc[0]["n"]) for t in TABLES}
 
     def known_applications(self) -> list[str]:
-        return self.execute("SELECT DISTINCT application FROM agency_contacts WHERE application IS NOT NULL")[
+        return self.execute("SELECT DISTINCT application FROM organization_contacts WHERE application IS NOT NULL")[
             "application"
         ].tolist()
 
-    def known_agencies(self) -> list[str]:
-        return self.execute("SELECT DISTINCT agency FROM agency_contacts WHERE agency IS NOT NULL")["agency"].tolist()
+    def known_organizations(self) -> list[str]:
+        return self.execute("SELECT DISTINCT organization FROM organization_contacts WHERE organization IS NOT NULL")["organization"].tolist()
 
     def error_codes(self, codes: list[str]) -> pd.DataFrame:
         if not codes:
@@ -65,17 +65,17 @@ class SQLiteStore:
         ph = ",".join("?" * len(codes))
         return self.execute(f"SELECT * FROM error_codes WHERE code IN ({ph})", tuple(codes))
 
-    def contacts(self, application_names=None, agency_names=None) -> pd.DataFrame:
+    def contacts(self, application_names=None, organization_names=None) -> pd.DataFrame:
         conditions, params = [], []
         if application_names:
             conditions.append(f"application IN ({','.join('?' * len(application_names))})")
             params.extend(application_names)
-        if agency_names:
-            conditions.append(f"agency IN ({','.join('?' * len(agency_names))})")
-            params.extend(agency_names)
+        if organization_names:
+            conditions.append(f"organization IN ({','.join('?' * len(organization_names))})")
+            params.extend(organization_names)
         if not conditions:
             return pd.DataFrame()
-        return self.execute("SELECT * FROM agency_contacts WHERE " + " AND ".join(conditions), tuple(params))
+        return self.execute("SELECT * FROM organization_contacts WHERE " + " AND ".join(conditions), tuple(params))
 
     def service_requests(self, sr_ids: list[str]) -> pd.DataFrame:
         if not sr_ids:
