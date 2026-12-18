@@ -8,6 +8,16 @@ threads, and answers natural-language questions with **source citations**, runni
 
 > All data in this repository is synthetic. No real operational data is used.
 
+## Screenshots
+
+**Home: knowledge base overview and capabilities**
+
+![KnowledgeBridge AI home page](docs/images/home.png)
+
+**Knowledge Assistant: grounded answer with retrieved sources and response metrics**
+
+![KnowledgeBridge AI assistant answering "What does error E1001 mean?"](docs/images/assistant.png)
+
 ## How it works
 
 ```
