@@ -26,9 +26,9 @@ tests:
       - type: icontains
         value: SR-26005
 
-  - description: Agency contact is returned
+  - description: Organization contact is returned
     vars:
-      question: Who is the point of contact for Cedar County Agency?
+      question: Who is the point of contact for Cedar Ridge Group?
     assert:
       - type: icontains
         value: Jordan Reed
