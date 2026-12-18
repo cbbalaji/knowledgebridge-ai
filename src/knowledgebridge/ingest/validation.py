@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 # Expected counts for the bundled synthetic dataset. Override if you swap datasets.
-DEFAULT_EXPECTATIONS = {"emails": 60, "agency_contacts": 4, "error_codes": 10}
+DEFAULT_EXPECTATIONS = {"emails": 60, "organization_contacts": 4, "error_codes": 10}
 
 
 def validate_ingestion(
@@ -22,7 +22,7 @@ def validate_ingestion(
     rows = [
         ("Email count", exp["emails"], len(emails_df)),
         ("Failed email parsing", 0, len(failed_emails)),
-        ("Agency contact count", exp["agency_contacts"], len(contacts_df)),
+        ("Organization contact count", exp["organization_contacts"], len(contacts_df)),
         ("Error code count", exp["error_codes"], len(error_codes_df)),
         ("Empty email bodies", 0, int(body.eq("").sum())),
         ("Missing message IDs", 0, int(ids.eq("").sum())),
