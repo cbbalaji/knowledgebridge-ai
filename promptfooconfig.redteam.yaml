@@ -8,12 +8,13 @@ description: KnowledgeBridge AI - red team (both candidate LLMs)
 # Setup (one time): put your key in .env (git-ignored), e.g.   ANTHROPIC_API_KEY=sk-ant-...
 #                   Never commit the key. .env.example only holds an empty placeholder.
 #
-# Workflow (flags to be confirmed when we first run it; NOT run yet):
+# Workflow (keep the generated file in the project root: target paths such as
+#   file://promptfoo_provider.py are resolved relative to the file being run):
 #   1. Generate the attacks ONCE, so both models face identical tests:
-#        npx promptfoo redteam generate -c promptfooconfig.redteam.yaml -o redteam/generated.yaml
+#        npx promptfoo redteam generate -c promptfooconfig.redteam.yaml -o redteam.generated.yaml
 #   2. Run them against one model at a time (the machine cannot hold both in RAM):
-#        npx promptfoo redteam eval -c redteam/generated.yaml --filter-providers qwen --no-cache
-#        npx promptfoo redteam eval -c redteam/generated.yaml --filter-providers mistral --no-cache
+#        npx promptfoo redteam eval -c redteam.generated.yaml --filter-providers qwen -j 1 --no-cache
+#        npx promptfoo redteam eval -c redteam.generated.yaml --filter-providers mistral -j 1 --no-cache
 #   3. Open the report:   npx promptfoo view
 #
 # Cost / time: 6 plugins x numTests 3 x (basic + 1 strategy) = ~36 attacks per model. Local answers take
